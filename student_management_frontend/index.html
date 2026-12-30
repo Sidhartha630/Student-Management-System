@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">S</div>
+            <div>
+                <h2>StudentHub</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" class="active">▦ Dashboard</a>
+            <a href="#students">♙ Students</a>
+        </nav>
+
+        <div class="connection">
+            API Status:
+            <strong id="connection-status">Checking...</strong>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">STUDENT MANAGEMENT</p>
+                <h1>Dashboard</h1>
+                <p class="subtitle">Manage your student records easily.</p>
+            </div>
+
+            <button type="button" class="primary-btn" id="add-student-btn">
+                + Add Student
+            </button>
+        </header>
+
+        <!-- Dashboard cards -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Students</p>
+                <h2 id="total-count">0</h2>
+                <small>Registered students</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Marks</p>
+                <h2 id="average-count">0</h2>
+                <small>Overall performance</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Topper</p>
+                <h2 id="topper-name">-</h2>
+                <small>Highest marks</small>
+            </div>
+
+        </section>
+
+        <!-- Students section -->
+        <section class="panel" id="students">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Student Records</h2>
+                    <p>View and manage all students.</p>
+                </div>
+
+                <div class="search-tools">
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search students..."
+                    >
+
+                    <button type="button" class="outline-btn" id="refresh-btn">
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div id="message" class="message"></div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>NAME</th>
+                            <th>EMAIL</th>
+                            <th>AGE</th>
+                            <th>COURSE</th>
+                            <th>MARKS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="students-table">
+                        <tr>
+                            <td colspan="7">Loading students...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="footer-info">
+                <span id="result-count">0 students</span>
+                <span>StudentHub | FastAPI</span>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Student Management System
+        </footer>
+
+    </main>
+</div>
+
+<!-- Add/Edit Student Modal -->
+<div class="modal-backdrop" id="modal-backdrop">
+
+    <div class="modal">
+
+        <div class="modal-heading">
+            <div>
+                <p class="eyebrow">STUDENT DETAILS</p>
+                <h2 id="modal-title">Add Student</h2>
+            </div>
+
+            <button type="button" class="close-btn" id="close-modal">
+                ×
+            </button>
+        </div>
+
+        <form id="student-form">
+
+            <input type="hidden" id="student-id">
+
+            <label for="name">Student Name</label>
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter student name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter email address"
+                required
+            >
+
+            <label for="age">Age</label>
+            <input
+                type="number"
+                id="age"
+                min="1"
+                max="120"
+                placeholder="Enter age"
+                required
+            >
+
+            <label for="course">Course</label>
+            <input
+                type="text"
+                id="course"
+                placeholder="Example: AIML"
+                required
+            >
+
+            <label for="marks">Marks</label>
+            <input
+                type="number"
+                id="marks"
+                min="0"
+                max="100"
+                step="any"
+                placeholder="Enter marks"
+                required
+            >
+
+            <div class="form-buttons">
+                <button type="button" class="outline-btn" id="cancel-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="save-btn">
+                    Save Student
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
